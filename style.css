@@ -1,0 +1,101 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle, #0a0a0a, #000);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+  background: #111;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255, 0, 0, 0.5);
+  width: 320px;
+}
+
+h1 {
+  color: #ff4444;
+  letter-spacing: 1px;
+}
+
+.status {
+  min-height: 24px;
+  margin-bottom: 10px;
+}
+
+.gun {
+  margin: 25px 0;
+}
+
+
+
+
+#chambers {
+  display: grid;
+  grid-template-columns: repeat(6, 45px);
+  gap: 12px;
+  justify-content: center;
+  transition: transform 0.6s ease;
+}
+
+.chamber {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #222;
+  border: 2px solid #555;
+  transition: 0.3s;
+}
+
+.chamber.current {
+  border: 2px solid yellow;
+  box-shadow: 0 0 10px yellow;
+}
+
+.chamber.bullet {
+  background: red;
+  box-shadow: 0 0 10px red;
+}
+
+.controls button {
+  margin: 6px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4444;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.controls button:hover {
+  transform: scale(1.1);
+  background: #ff0000;
+}
+
+.controls button:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+
+.info {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.settings-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #333;
+}
+
+.settings-btn:hover {
+  background: #555;
+}

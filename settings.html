@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>⚙ Game Settings</h1>
+
+    <div class="settings-box">
+
+      <div class="input-group">
+        <label for="chambersInput">Number of Chambers</label>
+        <input type="number" id="chambersInput" min="2" max="20" placeholder="e.g. 6">
+      </div>
+
+      <div class="input-group">
+        <label for="bulletsInput">Number of Bullets</label>
+        <input type="number" id="bulletsInput" min="1" max="10" placeholder="e.g. 2">
+      </div>
+
+      <div class="hint">
+        ⚠ Bullets must always be less than chambers
+      </div>
+
+      <div class="button-row">
+        <button id="saveBtn">💾 Save Settings</button>
+        <button onclick="goBack()">⬅ Back to Game</button>
+      </div>
+
+    </div>
+
+    <div class="preview-box">
+      <h3>🎯 Preview</h3>
+      <p>This will change game difficulty dynamically.</p>
+    </div>
+
+  </div>
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.settings-btn {
+    position: fixed; /* sticks to screen */
+    top: 10px;
+    left: 10px;
+
+    background-color: #1e1e2f;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.settings-btn:hover {
+    background-color: #2a2a40;
+    transform: scale(1.05);
+}
+
+.settings-btn:active {
+    transform: scale(0.95);
+}
+</style>
+</head>
+
+<body>
+
+<button id="settingsBtn" class="settings-btn">Go back</button>
+
+<script>
+document.getElementById("settingsBtn").onclick = function() {
+    window.location.href = "https://example.com";
+};
+</script>
+
+</body>
+</html>
+
+  <script>
+    const chambersInput = document.getElementById("chambersInput");
+    const bulletsInput = document.getElementById("bulletsInput");
+
+    chambersInput.value = localStorage.getItem("chambers") || 6;
+    bulletsInput.value = localStorage.getItem("bullets") || 2;
+
+    document.getElementById("saveBtn").onclick = () => {
+      const chambers = parseInt(chambersInput.value);
+      const bullets = parseInt(bulletsInput.value);
+
+      if (bullets >= chambers) {
+        alert("Bullets must be less than chambers!");
+        return;
+      }
+
+      localStorage.setItem("chambers", chambers);
+      localStorage.setItem("bullets", bullets);
+
+      alert("Saved!");
+    };
+
+    function goBack() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>
+
+<style>
+    /* ===== SETTINGS PAGE LAYOUT ===== */
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle, #0f0f0f, #000);
+  color: white;
+}
+
+.container {
+  text-align: center;
+  padding: 40px;
+}
+
+/* ===== SETTINGS BOX ===== */
+
+.settings-box {
+  background: #111;
+  padding: 25px;
+  border-radius: 15px;
+  width: 320px;
+  margin: 20px auto;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.25);
+}
+
+/* ===== INPUT GROUPS ===== */
+
+.input-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #ff6666;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #222;
+  color: white;
+  font-size: 14px;
+}
+
+/* ===== HINT TEXT ===== */
+
+.hint {
+  font-size: 12px;
+  color: #aaa;
+  margin: 10px 0;
+}
+
+/* ===== BUTTONS ===== */
+
+.button-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+#saveBtn {
+  background: #ff4444;
+  color: white;
+}
+
+#saveBtn:hover {
+  background: #ff0000;
+  transform: scale(1.05);
+}
+
+button[onclick] {
+  background: #333;
+  color: white;
+}
+
+button[onclick]:hover {
+  background: #555;
+  transform: scale(1.05);
+}
+
+/* ===== PREVIEW BOX ===== */
+
+.preview-box {
+  margin-top: 20px;
+  background: #0d0d0d;
+  padding: 15px;
+  border-radius: 12px;
+  width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid #222;
+}
+
+.preview-box h3 {
+  color: #ff4444;
+  margin-bottom: 5px;
+}
+</style>
